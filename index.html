@@ -19,8 +19,12 @@
       --accent-text: #116329;
       --warn: #bf8700;
       --warn-soft: #fff8c5;
+      --danger: #cf222e;
       --heat-0: #ebedf0;
-      --heat-done: #2da44e;
+      --heat-1: #9be9a8;
+      --heat-2: #40c463;
+      --heat-3: #30a14e;
+      --heat-4: #216e39;
     }
 
     [data-theme="dark"] {
@@ -35,8 +39,12 @@
       --accent-text: #3fb950;
       --warn: #d29922;
       --warn-soft: rgba(187, 128, 9, 0.18);
+      --danger: #f85149;
       --heat-0: #21262d;
-      --heat-done: #3fb950;
+      --heat-1: #0e4429;
+      --heat-2: #006d32;
+      --heat-3: #26a641;
+      --heat-4: #39d353;
     }
 
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -91,11 +99,12 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-soft { background: var(--accent-soft); color: var(--accent-text); padding: 7px 11px; font-size: 0.8rem; }
     .btn-outline { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); padding: 7px 11px; font-size: 0.8rem; }
-    .btn-ghost { background: transparent; color: var(--muted); padding: 4px 7px; font-size: 0.82rem; }
+    .btn-ghost { background: transparent; color: var(--muted); padding: 4px 8px; font-size: 0.9rem; }
+    .btn-danger-soft { background: rgba(207, 34, 46, 0.12); color: var(--danger); padding: 7px 11px; font-size: 0.8rem; }
 
     /* Typography & Badges */
-    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .item-title { font-weight: 600; font-size: 0.98rem; margin: 0; }
+    .item-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .item-title { font-weight: 600; font-size: 0.96rem; margin: 0; }
     .meta { font-size: 0.79rem; color: var(--muted); }
     .badge { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 2px 7px; border-radius: 6px; margin-top: 4px; }
     .badge-ok { background: var(--accent-soft); color: var(--accent-text); }
@@ -106,18 +115,18 @@
       border: 1px solid var(--border); color: var(--muted);
     }
 
-    /* Top 3 Focus & Checklists */
+    /* Checkboxes & Compact Habit Rows */
     .check-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 7px 0; border-bottom: 1px solid var(--border);
+      padding: 8px 0; border-bottom: 1px solid var(--border);
     }
     .check-row:last-child { border-bottom: none; padding-bottom: 0; }
     .check-row:first-child { padding-top: 0; }
-    .check-label { display: flex; align-items: center; gap: 9px; cursor: pointer; flex: 1; font-size: 0.92rem; }
+    .check-label { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; font-size: 0.93rem; }
     .check-box {
-      width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--border);
+      width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--border);
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      font-size: 0.75rem; color: transparent;
+      font-size: 0.85rem; font-weight: 700; color: transparent; transition: all 0.15s;
     }
     .check-box.checked { background: var(--accent); border-color: var(--accent); color: #fff; }
     .strike { text-decoration: line-through; color: var(--muted); }
@@ -136,12 +145,17 @@
       padding: 2px 7px; border-radius: 6px; color: var(--muted);
     }
 
-    /* Habit Icon & Individual GitHub Grid */
-    .habit-left { display: flex; gap: 10px; align-items: center; }
+    /* Habit Cards & GitHub Grids */
+    .habit-left { display: flex; gap: 10px; align-items: center; flex: 1; min-width: 0; }
     .habit-badge-icon {
-      width: 36px; height: 36px; border-radius: 9px; background: var(--surface-alt);
+      width: 34px; height: 34px; border-radius: 9px; background: var(--surface-alt);
       border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; flex-shrink: 0;
+      font-size: 1.15rem; flex-shrink: 0;
+    }
+    .habit-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .habit-edit-drawer {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: flex; flex-direction: column; gap: 8px;
     }
     .habit-grid-wrap { overflow-x: auto; margin-top: 10px; padding-bottom: 2px; }
     .habit-grid {
@@ -154,6 +168,10 @@
       cursor: pointer;
     }
     .h-cell.done { background: var(--heat-done); border-color: var(--heat-done); }
+    .h-cell.heat-1 { background: var(--heat-1); border-color: var(--heat-1); }
+    .h-cell.heat-2 { background: var(--heat-2); border-color: var(--heat-2); }
+    .h-cell.heat-3 { background: var(--heat-3); border-color: var(--heat-3); }
+    .h-cell.heat-4 { background: var(--heat-4); border-color: var(--heat-4); }
     .h-cell.today { outline: 1.5px solid var(--text); outline-offset: -1px; }
     .h-cell.future { opacity: 0.25; pointer-events: none; }
 
@@ -244,34 +262,13 @@
       <div class="section-label">Due Care & Maintenance</div>
       <div id="today-due"></div>
 
-      <!-- Today's Habits -->
+      <!-- Today's Habits (Compact 1-Tap Tick List) -->
       <div class="section-label">Today's Habits</div>
-      <div id="today-habits"></div>
-
-      <!-- Quick Spend (₹) -->
-      <div class="section-label">
-        <span>Quick Spend</span>
-        <span id="spend-summary">Today: ₹0 • Month: ₹0</span>
-      </div>
-      <div class="card">
-        <div class="form-row">
-          <input id="exp-amt" type="number" min="1" placeholder="₹ Amount" style="width:105px; flex-shrink:0;" />
-          <input id="exp-note" placeholder="What for? (e.g., Tea, Auto)" style="flex:1;" onkeydown="if(event.key==='Enter')addExpense()" />
-          <button class="btn-soft" onclick="addExpense()">+ ₹</button>
-        </div>
-        <div id="recent-expenses" style="margin-top:8px;"></div>
-      </div>
+      <div class="card" id="today-habits"></div>
 
       <!-- Pinned Notes -->
       <div class="section-label">Pinned Notes</div>
       <div id="today-notes"></div>
-
-      <!-- 1-Line Daily Reflection -->
-      <div class="section-label">1-Line Reflection</div>
-      <div class="card form-row">
-        <input id="journal-input" placeholder="One good thing or thought today..." onkeydown="if(event.key==='Enter')saveJournal()" />
-        <button class="btn-soft" onclick="saveJournal()">Save</button>
-      </div>
     </section>
 
     <!-- 2. CARE TAB (PLANTS & HOUSEHOLD CHORES) -->
@@ -283,7 +280,7 @@
 
       <div class="card form-grid">
         <div class="form-row">
-          <input id="c-name" placeholder="Name (e.g., Jade Plant or Filter Clean)" style="flex:2" />
+          <input id="c-name" placeholder="Name (e.g., Jade Plant)" style="flex:2" />
           <label id="c-photo-wrap" class="file-btn btn-outline" style="flex:1; white-space:nowrap;">
             <span id="c-photo-label">📷 Photo</span>
             <input type="file" accept="image/*" onchange="handleNewCarePhoto(event)" class="hidden" />
@@ -301,33 +298,43 @@
       <div id="care-container"></div>
     </section>
 
-    <!-- 3. HABITS TAB -->
+    <!-- 3. HABITS TAB (2-WAY VIEW: INDIVIDUAL + OVERALL CONSISTENCY BELOW) -->
     <section id="view-habits" class="hidden">
-      <div class="card form-grid">
-        <div class="form-row">
-          <select id="h-icon" style="width:66px; flex-shrink:0; font-size:1.1rem; padding:9px 8px;">
-            <option value="💪">💪</option>
-            <option value="📚">📚</option>
-            <option value="💧">💧</option>
-            <option value="🧘">🧘</option>
-            <option value="🏃">🏃</option>
-            <option value="💻">💻</option>
-            <option value="🥗">🥗</option>
-            <option value="😴">😴</option>
-            <option value="🌱">🌱</option>
-            <option value="✨">✨</option>
-          </select>
-          <input id="h-name" placeholder="Habit (e.g., Workout)" style="flex:2" />
-          <input id="h-target" type="number" min="1" max="7" placeholder="Goal/wk" style="width:80px; flex-shrink:0;" />
-        </div>
-        <button class="btn-primary" onclick="addHabit()">Add Habit</button>
+      <!-- Compact Add Habit Bar -->
+      <div class="card form-row">
+        <select id="h-icon" style="width:60px; flex-shrink:0; font-size:1.05rem; padding:9px 6px;">
+          <option value="💪">💪</option>
+          <option value="📚">📚</option>
+          <option value="💧">💧</option>
+          <option value="🧘">🧘</option>
+          <option value="🏃">🏃</option>
+          <option value="💻">💻</option>
+          <option value="🥗">🥗</option>
+          <option value="😴">😴</option>
+          <option value="🌱">🌱</option>
+          <option value="✨">✨</option>
+        </select>
+        <input id="h-name" placeholder="New habit..." style="flex:1;" onkeydown="if(event.key==='Enter')addHabit()" />
+        <input id="h-target" type="number" min="1" max="7" placeholder="Days/wk" style="width:76px; flex-shrink:0;" />
+        <button class="btn-primary" onclick="addHabit()">Add</button>
       </div>
 
-      <div class="meta" style="margin: 0 4px 8px; display:flex; justify-content:space-between;">
-        <span>Tap any square to toggle a past day</span>
-        <span>16 weeks</span>
+      <div class="section-label">
+        <span>Individual Habits</span>
+        <span>Tap square to backfill • ⋯ to edit</span>
       </div>
       <div id="habits-container"></div>
+
+      <!-- Overall Habit Consistency Below -->
+      <div class="section-label">
+        <span>Overall Consistency (All Habits)</span>
+        <span id="overall-today-stat">0/0 today</span>
+      </div>
+      <div class="card">
+        <div class="habit-grid-wrap" style="margin-top:0;">
+          <div class="habit-grid" id="overall-heatmap-grid"></div>
+        </div>
+      </div>
     </section>
 
     <!-- 4. NOTES & CHECKLISTS TAB -->
@@ -360,19 +367,21 @@
         </div>
       </div>
 
-      <div class="section-label">Online Backup & Restore</div>
+      <div class="section-label">Google Drive & Local Backup</div>
       <div class="card form-grid">
-        <p class="meta" style="margin:0;">Your data stays offline on your Samsung M33. Save a backup copy directly to <strong>Google Drive</strong> or restore a saved file anytime.</p>
+        <p class="meta" style="margin:0;">Tap <strong>Send to Google Drive</strong> to open Android's share sheet and pick <strong>Drive</strong>, or download a local backup file to your M33.</p>
         
-        <button class="btn-primary" onclick="shareBackupFile()">☁️ Save Backup to Google Drive</button>
+        <button class="btn-primary" onclick="shareBackupToDrive()">☁️ Send Backup to Google Drive</button>
         
         <div class="form-row">
-          <button class="btn-soft" style="flex:1" onclick="downloadJsonBackup()">⬇ Download .JSON</button>
+          <button class="btn-soft" style="flex:1" onclick="downloadJsonBackup()">⬇ Download File</button>
           <label class="file-btn btn-soft" style="flex:1;">
-            ⬆ Restore .JSON
-            <input type="file" accept=".json,application/json" onchange="uploadJsonBackup(event)" class="hidden" />
+            ⬆ Restore File
+            <input type="file" accept=".json,.txt,application/json,text/plain" onchange="uploadJsonBackup(event)" class="hidden" />
           </label>
         </div>
+
+        <button class="btn-outline" onclick="window.open('https://google.com', '_blank')">↗ Open Google Drive in Browser</button>
 
         <div class="item-top" style="margin-top:6px; padding-top:10px; border-top:1px solid var(--border);">
           <div>
@@ -456,9 +465,8 @@
       theme: 'light',
       profile: { name: 'My Daily Hub' },
       backupSettings: { freqDays: 7, lastBackupDate: '' },
-      customTags: ['General', 'Plants', 'Shopping', 'Journal'],
+      customTags: ['General', 'Plants', 'Shopping', 'Personal'],
       top3: { date: getToday(), items: [] },
-      expenses: [], // { id, amount, note, date }
       careItems: [
         { id: 1, type: 'plant', name: 'Jade Plant', freq: 10, last: getToday(), tip: 'Bright indirect light; let soil dry completely', history: [getToday()], photo: '' },
         { id: 2, type: 'plant', name: 'Money Plant', freq: 5, last: getToday(), tip: 'Water when top inch of soil feels dry', history: [getToday()], photo: '' },
@@ -473,17 +481,19 @@
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem('minimalHub_clean_v1')) || defaultData;
+    let state = JSON.parse(localStorage.getItem('minimalHub_clean_v2'))
+      || JSON.parse(localStorage.getItem('minimalHub_clean_v1'))
+      || defaultData;
     if (!state.top3 || state.top3.date !== getToday()) state.top3 = { date: getToday(), items: [] };
-    if (!Array.isArray(state.expenses)) state.expenses = [];
     if (!Array.isArray(state.careItems)) state.careItems = defaultData.careItems;
-    if (!state.customTags || !state.customTags.length) state.customTags = ['General', 'Plants', 'Shopping', 'Journal'];
+    if (!state.customTags || !state.customTags.length) state.customTags = ['General', 'Plants', 'Shopping', 'Personal'];
 
     let activeMainTab = 'today';
-    let careMode = 'plant'; // 'plant' | 'chore'
+    let careMode = 'plant';
     let noteFilter = 'All';
     let draftIsChecklist = false;
     let openHistoryIds = {};
+    let editingHabitId = null;
     let pendingCarePhoto = '';
     let editingPhotoCareId = null;
 
@@ -493,7 +503,7 @@
 
     function save() {
       try {
-        localStorage.setItem('minimalHub_clean_v1', JSON.stringify(state));
+        localStorage.setItem('minimalHub_clean_v2', JSON.stringify(state));
       } catch (e) {
         alert('Storage almost full! Save a backup and remove large plant photos.');
       }
@@ -516,6 +526,7 @@
 
     function switchTab(tab) {
       activeMainTab = tab;
+      editingHabitId = null;
       ['today', 'care', 'habits', 'notes', 'profile'].forEach(v => {
         document.getElementById('view-' + v).classList.toggle('hidden', v !== tab);
         document.getElementById('nav-' + v).classList.toggle('active', v === tab);
@@ -546,37 +557,6 @@
     function deleteTop3(id) {
       state.top3.items = state.top3.items.filter(x => x.id !== id);
       save();
-    }
-
-    // --- TODAY: QUICK SPEND (₹) ---
-    function addExpense() {
-      const amt = parseFloat(document.getElementById('exp-amt').value);
-      const note = document.getElementById('exp-note').value.trim() || 'Spend';
-      if (!amt || amt <= 0) return;
-      haptic();
-      state.expenses.unshift({ id: Date.now(), amount: amt, note, date: getToday() });
-      document.getElementById('exp-amt').value = '';
-      document.getElementById('exp-note').value = '';
-      save();
-      showToast(`Logged ₹${amt}`);
-    }
-
-    function deleteExpense(id) {
-      state.expenses = state.expenses.filter(e => e.id !== id);
-      save();
-    }
-
-    // --- TODAY: 1-LINE REFLECTION ---
-    function saveJournal() {
-      const input = document.getElementById('journal-input');
-      const text = input.value.trim();
-      if (!text) return;
-      haptic();
-      if (!state.customTags.includes('Journal')) state.customTags.push('Journal');
-      state.notes.unshift({ id: Date.now(), text, tag: 'Journal', pinned: false, isChecklist: false, checkedLines: [], date: getToday() });
-      input.value = '';
-      save();
-      showToast('Saved to Journal notes');
     }
 
     // --- CARE (PLANTS & MAINTENANCE CHORES) ---
@@ -715,30 +695,40 @@
       if (!h) return;
       haptic();
       const idx = h.doneDates.indexOf(dateStr);
-      if (idx >= 0) h.doneDates.splice(idx, 1);
-      else h.doneDates.push(dateStr);
+      if (idx >= 0) {
+        h.doneDates.splice(idx, 1);
+      } else {
+        h.doneDates.push(dateStr);
+        if (dateStr === getToday()) showToast(`${h.name} done! ✓`);
+      }
       save();
     }
 
-    function editHabit(id) {
+    function toggleHabitEdit(id) {
+      editingHabitId = (editingHabitId === id) ? null : id;
+      render();
+    }
+
+    function saveHabitEdit(id) {
       const h = state.habits.find(x => x.id === id);
       if (!h) return;
-      const newIcon = prompt('Habit emoji icon:', h.icon || '✨');
-      if (newIcon === null) return;
-      const newName = prompt('Habit name:', h.name);
-      if (newName === null) return;
-      const newTarget = prompt('Weekly goal (1–7 days):', h.target);
-      if (newTarget === null) return;
-      if (newIcon.trim()) h.icon = newIcon.trim();
-      if (newName.trim()) h.name = newName.trim();
-      const parsed = parseInt(newTarget);
-      if (parsed >= 1 && parsed <= 7) h.target = parsed;
+      const iconVal = document.getElementById(`edit-h-icon-${id}`).value.trim();
+      const nameVal = document.getElementById(`edit-h-name-${id}`).value.trim();
+      const targetVal = parseInt(document.getElementById(`edit-h-target-${id}`).value);
+
+      if (iconVal) h.icon = iconVal;
+      if (nameVal) h.name = nameVal;
+      if (targetVal >= 1 && targetVal <= 7) h.target = targetVal;
+      editingHabitId = null;
+      haptic();
       save();
+      showToast('Habit saved');
     }
 
     function deleteHabit(id) {
       if (!confirm('Delete this habit and its history?')) return;
       state.habits = state.habits.filter(h => h.id !== id);
+      editingHabitId = null;
       save();
     }
 
@@ -805,7 +795,7 @@
       save();
     }
 
-    // --- PROFILE & BACKUP ---
+    // --- PROFILE & GOOGLE DRIVE BACKUP ---
     function editLocalProfile() {
       const newName = prompt('Hub title / your name:', state.profile.name || '');
       if (newName !== null && newName.trim()) { state.profile.name = newName.trim(); save(); }
@@ -840,22 +830,30 @@
       showToast('Backup file downloaded!');
     }
 
-    async function shareBackupFile() {
+    async function shareBackupToDrive() {
       haptic();
-      const fileName = `daily-hub-backup-${getToday()}.json`;
-      const file = new File([JSON.stringify(state, null, 2)], fileName, { type: 'application/json' });
+      // Using .txt extension with text/plain ensures Android Share Sheet reliably lists Google Drive
+      const fileName = `daily-hub-backup-${getToday()}.txt`;
+      const jsonContent = JSON.stringify(state, null, 2);
+      const file = new File([jsonContent], fileName, { type: 'text/plain' });
+
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
-          await navigator.share({ files: [file], title: 'Daily Hub Backup' });
+          await navigator.share({
+            files: [file],
+            title: 'Daily Hub Backup'
+          });
           state.backupSettings.lastBackupDate = getToday();
           save();
-          showToast('Backup shared!');
+          showToast('Backup sent!');
+          return;
         } catch (err) {
-          if (err.name !== 'AbortError') downloadJsonBackup();
+          if (err.name === 'AbortError') return;
         }
-      } else {
-        downloadJsonBackup();
       }
+      // Fallback if browser blocks file share
+      downloadJsonBackup();
+      alert('Backup downloaded to your Downloads folder. Tap "Open Google Drive in Browser" below or open your Drive app to upload it.');
     }
 
     function uploadJsonBackup(event) {
@@ -870,7 +868,6 @@
               parsed.careItems = parsed.plants.map(p => ({ ...p, type: 'plant', tip: p.care || '' }));
             }
             if (!parsed.top3) parsed.top3 = { date: getToday(), items: [] };
-            if (!parsed.expenses) parsed.expenses = [];
             state = parsed;
             applyTheme(state.theme || 'light');
             save();
@@ -929,30 +926,34 @@
       return `<div class="habit-grid-wrap"><div class="habit-grid">${cells}</div></div>`;
     }
 
-    function renderHabitCard(h, weekDates, todayStr, includeGrid) {
-      const doneToday = h.doneDates.includes(todayStr);
-      const weekCount = weekDates.filter(d => h.doneDates.includes(d)).length;
-      const goalHit = weekCount >= h.target;
+    function renderOverallHeatmap(todayStr) {
+      const grid = document.getElementById('overall-heatmap-grid');
+      const totalDays = 16 * 7;
+      const today = new Date();
+      const endOffset = 6 - today.getDay();
+      const totalHabits = Math.max(1, state.habits.length);
+      let cells = '';
 
-      return `
-        <div class="card">
-          <div class="item-top">
-            <div class="habit-left">
-              <div class="habit-badge-icon">${h.icon || '✨'}</div>
-              <div>
-                <div class="item-title">${h.name}</div>
-                <div class="meta">${weekCount}/${h.target} this week ${goalHit ? '🎉' : ''}</div>
-              </div>
-            </div>
-            <div style="display:flex; gap:3px; align-items:center;">
-              <button class="${doneToday ? 'btn-primary' : 'btn-outline'}" onclick="toggleHabitDate(${h.id}, '${todayStr}')">
-                ${doneToday ? '✓ Done' : 'Mark Done'}
-              </button>
-              ${includeGrid ? `<button class="btn-ghost" onclick="editHabit(${h.id})">✎</button><button class="btn-ghost" onclick="deleteHabit(${h.id})">✕</button>` : ''}
-            </div>
-          </div>
-          ${includeGrid ? buildIndividualHeatmap(h.id, h.doneDates) : ''}
-        </div>`;
+      for (let i = totalDays - 1; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(today.getDate() + endOffset - i);
+        const key = formatDate(d);
+        const isFuture = key > todayStr;
+        const isToday = key === todayStr;
+        const count = state.habits.filter(h => h.doneDates.includes(key)).length;
+        const ratio = count / totalHabits;
+        let level = '';
+        if (count > 0) {
+          if (ratio >= 0.9) level = 'heat-4';
+          else if (ratio >= 0.6) level = 'heat-3';
+          else if (ratio >= 0.3) level = 'heat-2';
+          else level = 'heat-1';
+        }
+        cells += `<div class="h-cell ${level} ${isToday ? 'today' : ''} ${isFuture ? 'future' : ''}" title="${key}: ${count}/${state.habits.length} habits"></div>`;
+      }
+      grid.innerHTML = cells;
+      const doneTodayCount = state.habits.filter(h => h.doneDates.includes(todayStr)).length;
+      document.getElementById('overall-today-stat').innerText = `${doneTodayCount}/${state.habits.length} done today`;
     }
 
     function renderNoteBody(n) {
@@ -977,7 +978,6 @@
       const todayStr = getToday();
       const todayObj = new Date(todayStr);
       const weekDates = getCurrentWeekDates();
-      const currentMonth = todayStr.slice(0, 7);
 
       // Reset Top 3 if day rolled over
       if (state.top3.date !== todayStr) state.top3 = { date: todayStr, items: [] };
@@ -1025,22 +1025,22 @@
           }).join('')
         : '<div class="card meta">All plants & chores are up to date!</div>';
 
+      // Today's Habits: Compact 1-tap tick list
       document.getElementById('today-habits').innerHTML = state.habits.length
-        ? state.habits.map(h => renderHabitCard(h, weekDates, todayStr, false)).join('')
-        : '<div class="card meta">No habits added yet.</div>';
-
-      // Quick Spend Summary
-      const todaySpend = state.expenses.filter(e => e.date === todayStr).reduce((sum, e) => sum + e.amount, 0);
-      const monthSpend = state.expenses.filter(e => e.date.startsWith(currentMonth)).reduce((sum, e) => sum + e.amount, 0);
-      document.getElementById('spend-summary').innerText = `Today: ₹${todaySpend} • Month: ₹${monthSpend}`;
-      const todayExps = state.expenses.filter(e => e.date === todayStr);
-      document.getElementById('recent-expenses').innerHTML = todayExps.length
-        ? todayExps.map(e => `
-            <div class="check-row" style="padding:4px 0;">
-              <span class="meta">₹${e.amount} — ${e.note}</span>
-              <button class="btn-ghost" style="padding:0 4px;" onclick="deleteExpense(${e.id})">✕</button>
-            </div>`).join('')
-        : '';
+        ? state.habits.map(h => {
+            const doneToday = h.doneDates.includes(todayStr);
+            const weekCount = weekDates.filter(d => h.doneDates.includes(d)).length;
+            return `
+              <div class="check-row">
+                <div class="check-label" onclick="toggleHabitDate(${h.id}, '${todayStr}')">
+                  <div class="check-box ${doneToday ? 'checked' : ''}">✓</div>
+                  <span style="font-size:1.05rem;">${h.icon || '✨'}</span>
+                  <span class="${doneToday ? 'strike' : ''}" style="font-weight:500;">${h.name}</span>
+                </div>
+                <span class="meta">${weekCount}/${h.target} wk</span>
+              </div>`;
+          }).join('')
+        : '<div class="meta">No habits added yet.</div>';
 
       const pinnedNotes = state.notes.filter(n => n.pinned);
       document.getElementById('today-notes').innerHTML = pinnedNotes.length
@@ -1051,7 +1051,7 @@
             </div>`).join('')
         : '<div class="card meta">Pin important notes or lists to see them here.</div>';
 
-      // 2. CARE VIEW (PLANTS & CHORES)
+      // 2. CARE VIEW
       document.getElementById('seg-plant').classList.toggle('active', careMode === 'plant');
       document.getElementById('seg-chore').classList.toggle('active', careMode === 'chore');
       document.getElementById('c-photo-wrap').classList.toggle('hidden', careMode !== 'plant');
@@ -1065,7 +1065,7 @@
         const isOpen = !!openHistoryIds[item.id];
         return `
           <div class="card">
-            <div class="item-top">
+            <div class="item-top" style="align-items:flex-start;">
               <div class="plant-left">
                 ${renderCareAvatar(item, true)}
                 <div>
@@ -1099,10 +1099,48 @@
           </div>`;
       }).join('') || `<p class="meta" style="text-align:center;">No ${careMode === 'plant' ? 'plants' : 'chores'} added yet.</p>`;
 
-      // 3. HABITS VIEW
+      // 3. HABITS VIEW (INDIVIDUAL + OVERALL BELOW)
       document.getElementById('habits-container').innerHTML = state.habits.length
-        ? state.habits.map(h => renderHabitCard(h, weekDates, todayStr, true)).join('')
+        ? state.habits.map(h => {
+            const doneToday = h.doneDates.includes(todayStr);
+            const weekCount = weekDates.filter(d => h.doneDates.includes(d)).length;
+            const isEditing = editingHabitId === h.id;
+            return `
+              <div class="card">
+                <div class="item-top">
+                  <div class="habit-left">
+                    <div class="habit-badge-icon">${h.icon || '✨'}</div>
+                    <div style="min-width:0;">
+                      <div class="item-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${h.name}</div>
+                      <div class="meta">${weekCount}/${h.target} wk ${weekCount >= h.target ? '🎉' : ''} • ${h.doneDates.length}d</div>
+                    </div>
+                  </div>
+                  <div class="habit-actions">
+                    <div class="check-box ${doneToday ? 'checked' : ''}" onclick="toggleHabitDate(${h.id}, '${todayStr}')" title="Mark today done">✓</div>
+                    <button class="btn-ghost" onclick="toggleHabitEdit(${h.id})" title="Edit habit">⋯</button>
+                  </div>
+                </div>
+
+                ${isEditing ? `
+                  <div class="habit-edit-drawer">
+                    <div class="form-row">
+                      <input id="edit-h-icon-${h.id}" value="${h.icon || '✨'}" style="width:54px; text-align:center;" />
+                      <input id="edit-h-name-${h.id}" value="${h.name}" placeholder="Habit name" style="flex:1;" />
+                      <input id="edit-h-target-${h.id}" type="number" min="1" max="7" value="${h.target}" style="width:68px;" />
+                    </div>
+                    <div class="form-row" style="justify-content:flex-end;">
+                      <button class="btn-danger-soft" onclick="deleteHabit(${h.id})">Delete</button>
+                      <button class="btn-outline" onclick="toggleHabitEdit(${h.id})">Cancel</button>
+                      <button class="btn-primary" style="padding:7px 12px; font-size:0.8rem;" onclick="saveHabitEdit(${h.id})">Save</button>
+                    </div>
+                  </div>` : ''}
+
+                ${buildIndividualHeatmap(h.id, h.doneDates)}
+              </div>`;
+          }).join('')
         : '<p class="meta" style="text-align:center;">No habits added yet.</p>';
+
+      renderOverallHeatmap(todayStr);
 
       // 4. NOTES VIEW
       const currentSelected = document.getElementById('n-tag').value;
