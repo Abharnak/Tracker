@@ -20,11 +20,8 @@
       --warn: #bf8700;
       --warn-soft: #fff8c5;
       --danger: #cf222e;
-      --heat-0: #ebedf0;
-      --heat-1: #9be9a8;
-      --heat-2: #40c463;
-      --heat-3: #30a14e;
-      --heat-4: #216e39;
+      --cell-empty: #ebedf0;
+      --cell-filled: #2da44e;
     }
 
     [data-theme="dark"] {
@@ -40,11 +37,8 @@
       --warn: #d29922;
       --warn-soft: rgba(187, 128, 9, 0.18);
       --danger: #f85149;
-      --heat-0: #21262d;
-      --heat-1: #0e4429;
-      --heat-2: #006d32;
-      --heat-3: #26a641;
-      --heat-4: #39d353;
+      --cell-empty: #262c36;
+      --cell-filled: #39d353;
     }
 
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -99,7 +93,7 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-soft { background: var(--accent-soft); color: var(--accent-text); padding: 7px 11px; font-size: 0.8rem; }
     .btn-outline { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); padding: 7px 11px; font-size: 0.8rem; }
-    .btn-ghost { background: transparent; color: var(--muted); padding: 4px 8px; font-size: 0.9rem; }
+    .btn-ghost { background: transparent; color: var(--muted); padding: 4px 8px; font-size: 1rem; font-weight: 700; }
     .btn-danger-soft { background: rgba(207, 34, 46, 0.12); color: var(--danger); padding: 7px 11px; font-size: 0.8rem; }
 
     /* Typography & Badges */
@@ -132,11 +126,15 @@
     .strike { text-decoration: line-through; color: var(--muted); }
 
     /* Plant Photo Avatar & History */
-    .plant-left { display: flex; gap: 11px; align-items: flex-start; }
+    .plant-left { display: flex; gap: 11px; align-items: flex-start; flex: 1; min-width: 0; }
     .plant-avatar {
       width: 48px; height: 48px; border-radius: 11px; object-fit: cover;
       background: var(--accent-soft); display: flex; align-items: center; justify-content: center;
-      font-size: 1.45rem; flex-shrink: 0; border: 1px solid var(--border); cursor: pointer;
+      font-size: 1.5rem; flex-shrink: 0; border: 1px solid var(--border);
+    }
+    .edit-drawer {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+      display: flex; flex-direction: column; gap: 8px;
     }
     .history-box { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--border); }
     .history-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
@@ -145,35 +143,41 @@
       padding: 2px 7px; border-radius: 6px; color: var(--muted);
     }
 
-    /* Habit Cards & GitHub Grids */
+    /* Full-Width Horizontal GitHub Rectangle Grid */
     .habit-left { display: flex; gap: 10px; align-items: center; flex: 1; min-width: 0; }
     .habit-badge-icon {
       width: 34px; height: 34px; border-radius: 9px; background: var(--surface-alt);
       border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
       font-size: 1.15rem; flex-shrink: 0;
     }
-    .habit-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .habit-edit-drawer {
-      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .habit-grid-wrap { overflow-x: auto; margin-top: 10px; padding-bottom: 2px; }
-    .habit-grid {
-      display: grid; grid-template-rows: repeat(7, 12px); grid-auto-flow: column;
-      gap: 3px; width: max-content;
+    .habit-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .habit-grid-rect {
+      display: grid;
+      grid-template-rows: repeat(7, 1fr);
+      grid-template-columns: repeat(22, 1fr);
+      grid-auto-flow: column;
+      gap: 3px;
+      width: 100%;
+      margin-top: 11px;
     }
     .h-cell {
-      width: 12px; height: 12px; border-radius: 3px;
-      background: var(--heat-0); border: 1px solid rgba(128,128,128,0.14);
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      border-radius: 2.5px;
+      background-color: var(--cell-empty);
       cursor: pointer;
     }
-    .h-cell.done { background: var(--heat-done); border-color: var(--heat-done); }
-    .h-cell.heat-1 { background: var(--heat-1); border-color: var(--heat-1); }
-    .h-cell.heat-2 { background: var(--heat-2); border-color: var(--heat-2); }
-    .h-cell.heat-3 { background: var(--heat-3); border-color: var(--heat-3); }
-    .h-cell.heat-4 { background: var(--heat-4); border-color: var(--heat-4); }
-    .h-cell.today { outline: 1.5px solid var(--text); outline-offset: -1px; }
-    .h-cell.future { opacity: 0.25; pointer-events: none; }
+    .h-cell.done {
+      background-color: var(--cell-filled) !important;
+    }
+    .h-cell.today {
+      outline: 1.5px solid var(--text);
+      outline-offset: -1px;
+    }
+    .h-cell.future {
+      opacity: 0.25;
+      pointer-events: none;
+    }
 
     /* Sub-tabs & Filter Pills */
     .seg-bar {
@@ -245,7 +249,6 @@
 
     <!-- 1. TODAY OVERVIEW TAB -->
     <section id="view-today">
-      <!-- Top 3 Focus -->
       <div class="section-label" style="margin-top:2px;">
         <span>Today's Top 3 Focus</span>
         <span id="top3-count">0/3</span>
@@ -258,15 +261,12 @@
         </div>
       </div>
 
-      <!-- Due Plants & Maintenance -->
       <div class="section-label">Due Care & Maintenance</div>
       <div id="today-due"></div>
 
-      <!-- Today's Habits (Compact 1-Tap Tick List) -->
       <div class="section-label">Today's Habits</div>
       <div class="card" id="today-habits"></div>
 
-      <!-- Pinned Notes -->
       <div class="section-label">Pinned Notes</div>
       <div id="today-notes"></div>
     </section>
@@ -274,14 +274,15 @@
     <!-- 2. CARE TAB (PLANTS & HOUSEHOLD CHORES) -->
     <section id="view-care" class="hidden">
       <div class="seg-bar">
-        <button id="seg-plant" class="seg-btn active" onclick="careMode='plant';render()">🌱 Plants</button>
-        <button id="seg-chore" class="seg-btn" onclick="careMode='chore';render()">🧹 Maintenance Chores</button>
+        <button id="seg-plant" class="seg-btn active" onclick="careMode='plant';editingCareId=null;render()">🌱 Plants</button>
+        <button id="seg-chore" class="seg-btn" onclick="careMode='chore';editingCareId=null;render()">🧹 Maintenance Chores</button>
       </div>
 
       <div class="card form-grid">
         <div class="form-row">
-          <input id="c-name" placeholder="Name (e.g., Jade Plant)" style="flex:2" />
-          <label id="c-photo-wrap" class="file-btn btn-outline" style="flex:1; white-space:nowrap;">
+          <input id="c-icon" value="🪴" placeholder="Icon" style="width:52px; text-align:center; flex-shrink:0;" title="Custom emoji icon" />
+          <input id="c-name" placeholder="Plant name (e.g., Jade Plant)" style="flex:2" />
+          <label class="file-btn btn-outline" style="flex:1; white-space:nowrap;">
             <span id="c-photo-label">📷 Photo</span>
             <input type="file" accept="image/*" onchange="handleNewCarePhoto(event)" class="hidden" />
           </label>
@@ -298,43 +299,20 @@
       <div id="care-container"></div>
     </section>
 
-    <!-- 3. HABITS TAB (2-WAY VIEW: INDIVIDUAL + OVERALL CONSISTENCY BELOW) -->
+    <!-- 3. HABITS TAB (FULL HORIZONTAL RECTANGLE + TICK + 3-DOT EDIT/DELETE) -->
     <section id="view-habits" class="hidden">
-      <!-- Compact Add Habit Bar -->
       <div class="card form-row">
-        <select id="h-icon" style="width:60px; flex-shrink:0; font-size:1.05rem; padding:9px 6px;">
-          <option value="💪">💪</option>
-          <option value="📚">📚</option>
-          <option value="💧">💧</option>
-          <option value="🧘">🧘</option>
-          <option value="🏃">🏃</option>
-          <option value="💻">💻</option>
-          <option value="🥗">🥗</option>
-          <option value="😴">😴</option>
-          <option value="🌱">🌱</option>
-          <option value="✨">✨</option>
-        </select>
+        <input id="h-icon" value="💪" style="width:52px; text-align:center; flex-shrink:0;" title="Emoji icon" />
         <input id="h-name" placeholder="New habit..." style="flex:1;" onkeydown="if(event.key==='Enter')addHabit()" />
         <input id="h-target" type="number" min="1" max="7" placeholder="Days/wk" style="width:76px; flex-shrink:0;" />
         <button class="btn-primary" onclick="addHabit()">Add</button>
       </div>
 
       <div class="section-label">
-        <span>Individual Habits</span>
+        <span>Habits (22 Weeks)</span>
         <span>Tap square to backfill • ⋯ to edit</span>
       </div>
       <div id="habits-container"></div>
-
-      <!-- Overall Habit Consistency Below -->
-      <div class="section-label">
-        <span>Overall Consistency (All Habits)</span>
-        <span id="overall-today-stat">0/0 today</span>
-      </div>
-      <div class="card">
-        <div class="habit-grid-wrap" style="margin-top:0;">
-          <div class="habit-grid" id="overall-heatmap-grid"></div>
-        </div>
-      </div>
     </section>
 
     <!-- 4. NOTES & CHECKLISTS TAB -->
@@ -369,7 +347,7 @@
 
       <div class="section-label">Google Drive & Local Backup</div>
       <div class="card form-grid">
-        <p class="meta" style="margin:0;">Tap <strong>Send to Google Drive</strong> to open Android's share sheet and pick <strong>Drive</strong>, or download a local backup file to your M33.</p>
+        <p class="meta" style="margin:0;">Tap <strong>Send Backup to Google Drive</strong> to open Android's share sheet and pick <strong>Drive</strong>, or download a local backup file to your M33.</p>
         
         <button class="btn-primary" onclick="shareBackupToDrive()">☁️ Send Backup to Google Drive</button>
         
@@ -468,9 +446,9 @@
       customTags: ['General', 'Plants', 'Shopping', 'Personal'],
       top3: { date: getToday(), items: [] },
       careItems: [
-        { id: 1, type: 'plant', name: 'Jade Plant', freq: 10, last: getToday(), tip: 'Bright indirect light; let soil dry completely', history: [getToday()], photo: '' },
-        { id: 2, type: 'plant', name: 'Money Plant', freq: 5, last: getToday(), tip: 'Water when top inch of soil feels dry', history: [getToday()], photo: '' },
-        { id: 3, type: 'chore', name: 'Wash Bedsheets', freq: 14, last: getToday(), tip: '', history: [getToday()], photo: '' }
+        { id: 1, type: 'plant', icon: '🪴', name: 'Jade Plant', freq: 10, last: getToday(), tip: 'Bright indirect light; let soil dry completely', history: [getToday()], photo: '' },
+        { id: 2, type: 'plant', icon: '🌿', name: 'Money Plant', freq: 5, last: getToday(), tip: 'Water when top inch of soil feels dry', history: [getToday()], photo: '' },
+        { id: 3, type: 'chore', icon: '🧹', name: 'Wash Bedsheets', freq: 14, last: getToday(), tip: '', history: [getToday()], photo: '' }
       ],
       habits: [
         { id: 1, icon: '💪', name: 'Workout', target: 4, doneDates: [] },
@@ -481,12 +459,20 @@
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem('minimalHub_clean_v2'))
-      || JSON.parse(localStorage.getItem('minimalHub_clean_v1'))
+    let state = JSON.parse(localStorage.getItem('minimalHub_clean_v3'))
+      || JSON.parse(localStorage.getItem('minimalHub_clean_v2'))
       || defaultData;
     if (!state.top3 || state.top3.date !== getToday()) state.top3 = { date: getToday(), items: [] };
     if (!Array.isArray(state.careItems)) state.careItems = defaultData.careItems;
     if (!state.customTags || !state.customTags.length) state.customTags = ['General', 'Plants', 'Shopping', 'Personal'];
+    state.careItems.forEach(c => {
+      if (!c.icon) c.icon = c.type === 'chore' ? '🧹' : '🪴';
+      if (!Array.isArray(c.history)) c.history = [c.last];
+    });
+    state.habits.forEach(h => {
+      if (!Array.isArray(h.doneDates)) h.doneDates = [];
+      if (!h.icon) h.icon = '✨';
+    });
 
     let activeMainTab = 'today';
     let careMode = 'plant';
@@ -494,6 +480,7 @@
     let draftIsChecklist = false;
     let openHistoryIds = {};
     let editingHabitId = null;
+    let editingCareId = null;
     let pendingCarePhoto = '';
     let editingPhotoCareId = null;
 
@@ -503,7 +490,7 @@
 
     function save() {
       try {
-        localStorage.setItem('minimalHub_clean_v2', JSON.stringify(state));
+        localStorage.setItem('minimalHub_clean_v3', JSON.stringify(state));
       } catch (e) {
         alert('Storage almost full! Save a backup and remove large plant photos.');
       }
@@ -527,6 +514,7 @@
     function switchTab(tab) {
       activeMainTab = tab;
       editingHabitId = null;
+      editingCareId = null;
       ['today', 'care', 'habits', 'notes', 'profile'].forEach(v => {
         document.getElementById('view-' + v).classList.toggle('hidden', v !== tab);
         document.getElementById('nav-' + v).classList.toggle('active', v === tab);
@@ -605,7 +593,13 @@
       });
     }
 
+    function removeCarePhoto(id) {
+      const item = state.careItems.find(x => x.id === id);
+      if (item) { item.photo = ''; save(); showToast('Photo removed'); }
+    }
+
     function addCareItem() {
+      const icon = document.getElementById('c-icon').value.trim() || (careMode === 'plant' ? '🪴' : '🧹');
       const name = document.getElementById('c-name').value.trim();
       const freq = parseInt(document.getElementById('c-freq').value);
       const last = document.getElementById('c-last').value || getToday();
@@ -613,56 +607,60 @@
       if (!name || !freq) return alert('Enter a name and cycle in days.');
       haptic();
       state.careItems.push({
-        id: Date.now(), type: careMode, name, freq, last, tip,
-        history: [last], photo: careMode === 'plant' ? pendingCarePhoto : ''
+        id: Date.now(), type: careMode, icon, name, freq, last, tip,
+        history: [last], photo: pendingCarePhoto
       });
       document.getElementById('c-name').value = '';
       document.getElementById('c-freq').value = '';
       document.getElementById('c-tip').value = '';
       document.getElementById('c-last').value = getToday();
+      document.getElementById('c-icon').value = careMode === 'plant' ? '🪴' : '🧹';
       pendingCarePhoto = '';
       document.getElementById('c-photo-label').innerText = '📷 Photo';
       save();
       showToast(`${name} added!`);
     }
 
+    // Watered / Done Today: recalculates timeline from today & prevents duplicate dates
     function markCareDoneToday(id) {
       const item = state.careItems.find(x => x.id === id);
       if (!item) return;
       haptic();
       const today = getToday();
       item.last = today;
-      if (!item.history) item.history = [];
-      if (item.history[0] !== today) item.history.unshift(today);
+      if (!Array.isArray(item.history)) item.history = [];
+      // Remove any existing occurrence of today's date first, then prepend today cleanly
+      item.history = [today, ...item.history.filter(d => d !== today)];
       save();
-      showToast(item.type === 'plant' ? `Watered ${item.name} 🌱` : `${item.name} done ✓`);
+      showToast(item.type === 'plant' ? `Watered ${item.name} — timeline reset 🌱` : `${item.name} done today ✓`);
     }
 
-    function undoCareHistory(id) {
-      const item = state.careItems.find(x => x.id === id);
-      if (!item || !item.history || item.history.length <= 1) return;
-      haptic();
-      item.history.shift();
-      item.last = item.history[0];
-      save();
-      showToast('Undid latest date');
+    function toggleCareEdit(id) {
+      editingCareId = (editingCareId === id) ? null : id;
+      render();
     }
 
-    function editCareItem(id) {
+    function saveCareEdit(id) {
       const item = state.careItems.find(x => x.id === id);
       if (!item) return;
-      const newName = prompt('Name:', item.name);
-      if (newName === null) return;
-      const newFreq = prompt('Repeat every X days:', item.freq);
-      if (newFreq === null) return;
-      const newTip = prompt('Note / tip (optional):', item.tip || '');
-      if (newTip === null) return;
-      if (newName.trim()) item.name = newName.trim();
-      const parsed = parseInt(newFreq);
-      if (parsed >= 1) item.freq = parsed;
-      item.tip = newTip.trim();
+      const iconVal = document.getElementById(`edit-c-icon-${id}`).value.trim();
+      const nameVal = document.getElementById(`edit-c-name-${id}`).value.trim();
+      const freqVal = parseInt(document.getElementById(`edit-c-freq-${id}`).value);
+      const lastVal = document.getElementById(`edit-c-last-${id}`).value;
+      const tipVal = document.getElementById(`edit-c-tip-${id}`).value.trim();
+
+      if (iconVal) item.icon = iconVal;
+      if (nameVal) item.name = nameVal;
+      if (freqVal >= 1) item.freq = freqVal;
+      if (lastVal) {
+        item.last = lastVal;
+        item.history = [lastVal, ...(item.history || []).filter(d => d !== lastVal)];
+      }
+      item.tip = tipVal;
+      editingCareId = null;
+      haptic();
       save();
-      showToast('Updated');
+      showToast('Saved changes');
     }
 
     function toggleHistory(id) {
@@ -673,12 +671,13 @@
     function deleteCareItem(id) {
       if (!confirm('Delete this item?')) return;
       state.careItems = state.careItems.filter(x => x.id !== id);
+      editingCareId = null;
       save();
     }
 
     // --- HABITS ---
     function addHabit() {
-      const icon = document.getElementById('h-icon').value || '✨';
+      const icon = document.getElementById('h-icon').value.trim() || '✨';
       const name = document.getElementById('h-name').value.trim();
       const target = Math.min(7, Math.max(1, parseInt(document.getElementById('h-target').value) || 3));
       if (!name) return alert('Enter a habit name.');
@@ -832,17 +831,13 @@
 
     async function shareBackupToDrive() {
       haptic();
-      // Using .txt extension with text/plain ensures Android Share Sheet reliably lists Google Drive
       const fileName = `daily-hub-backup-${getToday()}.txt`;
       const jsonContent = JSON.stringify(state, null, 2);
       const file = new File([jsonContent], fileName, { type: 'text/plain' });
 
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
-          await navigator.share({
-            files: [file],
-            title: 'Daily Hub Backup'
-          });
+          await navigator.share({ files: [file], title: 'Daily Hub Backup' });
           state.backupSettings.lastBackupDate = getToday();
           save();
           showToast('Backup sent!');
@@ -851,7 +846,6 @@
           if (err.name === 'AbortError') return;
         }
       }
-      // Fallback if browser blocks file share
       downloadJsonBackup();
       alert('Backup downloaded to your Downloads folder. Tap "Open Google Drive in Browser" below or open your Drive app to upload it.');
     }
@@ -895,19 +889,19 @@
       };
     }
 
-    function renderCareAvatar(item, clickable) {
-      if (item.type === 'chore') {
-        return `<div class="plant-avatar" style="cursor:default;">🧹</div>`;
+    function renderCareAvatar(item) {
+      if (item.photo) {
+        return `<img src="${item.photo}" class="plant-avatar" alt="${item.name}" />`;
       }
-      const clickAttr = clickable ? `onclick="triggerCarePhotoUpdate(${item.id})" title="Tap to change photo"` : '';
-      return item.photo
-        ? `<img src="${item.photo}" class="plant-avatar" ${clickAttr} alt="${item.name}" />`
-        : `<div class="plant-avatar" ${clickAttr}>🪴</div>`;
+      const fallbackIcon = item.icon || (item.type === 'chore' ? '🧹' : '🪴');
+      return `<div class="plant-avatar">${fallbackIcon}</div>`;
     }
 
-    function buildIndividualHeatmap(habitId, doneDates) {
+    // Full Horizontal Rectangle (7 rows x 22 columns = 154 days)
+    function buildFullWidthHeatmap(habitId, doneDates) {
       const doneSet = new Set(doneDates);
-      const totalDays = 16 * 7;
+      const totalCols = 22;
+      const totalDays = totalCols * 7;
       const today = new Date();
       const todayStr = formatDate(today);
       const endOffset = 6 - today.getDay();
@@ -923,37 +917,7 @@
         const clickAttr = isFuture ? '' : `onclick="toggleHabitDate(${habitId}, '${key}')"`;
         cells += `<div class="h-cell ${isDone ? 'done' : ''} ${isToday ? 'today' : ''} ${isFuture ? 'future' : ''}" ${clickAttr} title="${key}"></div>`;
       }
-      return `<div class="habit-grid-wrap"><div class="habit-grid">${cells}</div></div>`;
-    }
-
-    function renderOverallHeatmap(todayStr) {
-      const grid = document.getElementById('overall-heatmap-grid');
-      const totalDays = 16 * 7;
-      const today = new Date();
-      const endOffset = 6 - today.getDay();
-      const totalHabits = Math.max(1, state.habits.length);
-      let cells = '';
-
-      for (let i = totalDays - 1; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(today.getDate() + endOffset - i);
-        const key = formatDate(d);
-        const isFuture = key > todayStr;
-        const isToday = key === todayStr;
-        const count = state.habits.filter(h => h.doneDates.includes(key)).length;
-        const ratio = count / totalHabits;
-        let level = '';
-        if (count > 0) {
-          if (ratio >= 0.9) level = 'heat-4';
-          else if (ratio >= 0.6) level = 'heat-3';
-          else if (ratio >= 0.3) level = 'heat-2';
-          else level = 'heat-1';
-        }
-        cells += `<div class="h-cell ${level} ${isToday ? 'today' : ''} ${isFuture ? 'future' : ''}" title="${key}: ${count}/${state.habits.length} habits"></div>`;
-      }
-      grid.innerHTML = cells;
-      const doneTodayCount = state.habits.filter(h => h.doneDates.includes(todayStr)).length;
-      document.getElementById('overall-today-stat').innerText = `${doneTodayCount}/${state.habits.length} done today`;
+      return `<div class="habit-grid-rect">${cells}</div>`;
     }
 
     function renderNoteBody(n) {
@@ -979,7 +943,6 @@
       const todayObj = new Date(todayStr);
       const weekDates = getCurrentWeekDates();
 
-      // Reset Top 3 if day rolled over
       if (state.top3.date !== todayStr) state.top3 = { date: todayStr, items: [] };
 
       // Backup Reminder Check
@@ -1014,7 +977,7 @@
             const st = getCareStatus(item, todayObj);
             return `<div class="card item-top">
               <div class="plant-left">
-                ${renderCareAvatar(item, false)}
+                ${renderCareAvatar(item)}
                 <div>
                   <div class="item-title">${item.name}</div>
                   <span class="badge badge-due">${st.label}</span>
@@ -1025,7 +988,6 @@
           }).join('')
         : '<div class="card meta">All plants & chores are up to date!</div>';
 
-      // Today's Habits: Compact 1-tap tick list
       document.getElementById('today-habits').innerHTML = state.habits.length
         ? state.habits.map(h => {
             const doneToday = h.doneDates.includes(todayStr);
@@ -1051,10 +1013,9 @@
             </div>`).join('')
         : '<div class="card meta">Pin important notes or lists to see them here.</div>';
 
-      // 2. CARE VIEW
+      // 2. CARE VIEW (PLANTS & CHORES WITH EARLY WATERING + INLINE EDIT)
       document.getElementById('seg-plant').classList.toggle('active', careMode === 'plant');
       document.getElementById('seg-chore').classList.toggle('active', careMode === 'chore');
-      document.getElementById('c-photo-wrap').classList.toggle('hidden', careMode !== 'plant');
       document.getElementById('c-name').placeholder = careMode === 'plant' ? 'Plant name (e.g., Jade Plant)' : 'Chore name (e.g., Clean Water Filter)';
       document.getElementById('c-add-btn').innerText = careMode === 'plant' ? 'Add Plant' : 'Add Chore';
 
@@ -1063,35 +1024,60 @@
         const st = getCareStatus(item, todayObj);
         const hist = item.history || [item.last];
         const isOpen = !!openHistoryIds[item.id];
+        const isEditing = editingCareId === item.id;
+        const wateredTodayAlready = item.last === todayStr;
+
         return `
           <div class="card">
             <div class="item-top" style="align-items:flex-start;">
               <div class="plant-left">
-                ${renderCareAvatar(item, true)}
-                <div>
+                ${renderCareAvatar(item)}
+                <div style="min-width:0;">
                   <div class="item-title">${item.name}</div>
                   <div class="meta">Last: ${item.last} • Every ${item.freq}d</div>
                   ${item.tip ? `<div class="meta" style="margin-top:2px;">💡 ${item.tip}</div>` : ''}
                   <span class="badge ${st.isDue ? 'badge-due' : 'badge-ok'}">${st.label}</span>
                 </div>
               </div>
-              <div style="display:flex; flex-direction:column; gap:5px; align-items:flex-end;">
-                <div style="display:flex; gap:2px; align-items:center;">
-                  <button class="btn-soft" onclick="markCareDoneToday(${item.id})">${item.type === 'plant' ? 'Watered' : 'Done'}</button>
-                  <button class="btn-ghost" onclick="editCareItem(${item.id})">✎</button>
-                  <button class="btn-ghost" onclick="deleteCareItem(${item.id})">✕</button>
+              <div style="display:flex; flex-direction:column; gap:5px; align-items:flex-end; flex-shrink:0;">
+                <div style="display:flex; gap:4px; align-items:center;">
+                  <button class="${wateredTodayAlready ? 'btn-outline' : 'btn-soft'}" onclick="markCareDoneToday(${item.id})">
+                    ${wateredTodayAlready ? '✓ Today' : (item.type === 'plant' ? 'Watered' : 'Done')}
+                  </button>
+                  <button class="btn-ghost" onclick="toggleCareEdit(${item.id})" title="Edit">⋯</button>
                 </div>
-                <button class="btn-ghost" style="font-size:0.75rem;" onclick="toggleHistory(${item.id})">
+                <button class="btn-ghost" style="font-size:0.75rem; font-weight:600;" onclick="toggleHistory(${item.id})">
                   ${isOpen ? 'Hide ▲' : `Dates (${hist.length}) ▼`}
                 </button>
               </div>
             </div>
+
+            ${isEditing ? `
+              <div class="edit-drawer">
+                <div class="form-row">
+                  <input id="edit-c-icon-${item.id}" value="${item.icon || (item.type === 'chore' ? '🧹' : '🪴')}" style="width:52px; text-align:center;" title="Icon" />
+                  <input id="edit-c-name-${item.id}" value="${item.name}" placeholder="Name" style="flex:1;" />
+                </div>
+                <div class="form-row">
+                  <input id="edit-c-freq-${item.id}" type="number" min="1" value="${item.freq}" placeholder="Days" style="flex:1;" />
+                  <input id="edit-c-last-${item.id}" type="date" value="${item.last}" style="flex:1.4;" />
+                </div>
+                <input id="edit-c-tip-${item.id}" value="${item.tip || ''}" placeholder="Care note (optional)" />
+                <div class="form-row" style="justify-content:space-between;">
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn-outline" onclick="triggerCarePhotoUpdate(${item.id})">📷 Photo</button>
+                    ${item.photo ? `<button class="btn-outline" onclick="removeCarePhoto(${item.id})">No Photo</button>` : ''}
+                  </div>
+                  <div style="display:flex; gap:6px;">
+                    <button class="btn-danger-soft" onclick="deleteCareItem(${item.id})">Delete</button>
+                    <button class="btn-primary" style="padding:7px 12px; font-size:0.8rem;" onclick="saveCareEdit(${item.id})">Save</button>
+                  </div>
+                </div>
+              </div>` : ''}
+
             ${isOpen ? `
               <div class="history-box">
-                <div class="item-top">
-                  <span class="meta">Past Log:</span>
-                  ${hist.length > 1 ? `<button class="btn-ghost" style="font-size:0.74rem; padding:0;" onclick="undoCareHistory(${item.id})">↺ Undo Latest</button>` : ''}
-                </div>
+                <div class="meta">Past Log (deduplicated):</div>
                 <div class="history-list">
                   ${hist.slice(0, 12).map(d => `<span class="date-chip">${d}</span>`).join('')}
                 </div>
@@ -1099,7 +1085,7 @@
           </div>`;
       }).join('') || `<p class="meta" style="text-align:center;">No ${careMode === 'plant' ? 'plants' : 'chores'} added yet.</p>`;
 
-      // 3. HABITS VIEW (INDIVIDUAL + OVERALL BELOW)
+      // 3. HABITS VIEW (INDIVIDUAL HABITS ONLY + FULL HORIZONTAL RECTANGLE)
       document.getElementById('habits-container').innerHTML = state.habits.length
         ? state.habits.map(h => {
             const doneToday = h.doneDates.includes(todayStr);
@@ -1112,19 +1098,19 @@
                     <div class="habit-badge-icon">${h.icon || '✨'}</div>
                     <div style="min-width:0;">
                       <div class="item-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${h.name}</div>
-                      <div class="meta">${weekCount}/${h.target} wk ${weekCount >= h.target ? '🎉' : ''} • ${h.doneDates.length}d</div>
+                      <div class="meta">${weekCount}/${h.target} wk ${weekCount >= h.target ? '🎉' : ''} • ${h.doneDates.length}d total</div>
                     </div>
                   </div>
                   <div class="habit-actions">
                     <div class="check-box ${doneToday ? 'checked' : ''}" onclick="toggleHabitDate(${h.id}, '${todayStr}')" title="Mark today done">✓</div>
-                    <button class="btn-ghost" onclick="toggleHabitEdit(${h.id})" title="Edit habit">⋯</button>
+                    <button class="btn-ghost" onclick="toggleHabitEdit(${h.id})" title="Edit or Delete">⋯</button>
                   </div>
                 </div>
 
                 ${isEditing ? `
-                  <div class="habit-edit-drawer">
+                  <div class="edit-drawer">
                     <div class="form-row">
-                      <input id="edit-h-icon-${h.id}" value="${h.icon || '✨'}" style="width:54px; text-align:center;" />
+                      <input id="edit-h-icon-${h.id}" value="${h.icon || '✨'}" style="width:52px; text-align:center;" />
                       <input id="edit-h-name-${h.id}" value="${h.name}" placeholder="Habit name" style="flex:1;" />
                       <input id="edit-h-target-${h.id}" type="number" min="1" max="7" value="${h.target}" style="width:68px;" />
                     </div>
@@ -1135,12 +1121,10 @@
                     </div>
                   </div>` : ''}
 
-                ${buildIndividualHeatmap(h.id, h.doneDates)}
+                ${buildFullWidthHeatmap(h.id, h.doneDates)}
               </div>`;
           }).join('')
         : '<p class="meta" style="text-align:center;">No habits added yet.</p>';
-
-      renderOverallHeatmap(todayStr);
 
       // 4. NOTES VIEW
       const currentSelected = document.getElementById('n-tag').value;
@@ -1185,6 +1169,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
+
       });
     }
 
