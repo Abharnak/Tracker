@@ -45,7 +45,7 @@
     html, body { overscroll-behavior-y: contain; }
     body {
       margin: 0; background: var(--bg); color: var(--text);
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
       line-height: 1.4; transition: background 0.2s, color 0.2s;
     }
 
@@ -81,7 +81,11 @@
       border-radius: 12px; padding: 13px 14px; margin-bottom: 10px;
     }
     .card.pinned { border-left: 4px solid var(--accent); }
-    .card.compose-card { border-color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .card.compose-card {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      margin-top: 14px;
+    }
     .backup-banner {
       background: var(--warn-soft); border: 1px solid var(--warn); color: var(--text);
       border-radius: 12px; padding: 10px 14px; margin-bottom: 12px;
@@ -114,6 +118,11 @@
     .badge { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 2px 7px; border-radius: 6px; margin-top: 4px; }
     .badge-ok { background: var(--accent-soft); color: var(--accent-text); }
     .badge-due { background: var(--warn-soft); color: var(--warn); }
+    .goal-pill {
+      display: inline-block; font-size: 0.74rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 99px;
+      background: var(--accent-soft); color: var(--accent-text);
+    }
     .tag-pill {
       display: inline-block; font-size: 0.72rem; font-weight: 600;
       padding: 2px 9px; border-radius: 99px; background: var(--surface-alt);
@@ -306,8 +315,13 @@
         <button id="seg-chore" class="seg-btn" onclick="careMode='chore';editingCareId=null;render()">🧹 Maintenance Chores</button>
       </div>
 
-      <!-- Collapsible Add Care Form -->
+      <input type="file" id="update-care-photo-input" accept="image/*" onchange="handleExistingCarePhoto(event)" class="hidden" />
+      <input type="date" id="quick-past-date-input" onchange="applyQuickPastDate(event)" class="hidden" />
+      <div id="care-container"></div>
+
+      <!-- Bottom Add Care Form -->
       <div id="care-add-card" class="card compose-card form-grid hidden">
+        <div class="item-title" style="font-size:0.9rem;">Add New</div>
         <div class="form-row">
           <input id="c-icon" value="🪴" placeholder="Icon" style="width:52px; text-align:center; flex-shrink:0;" title="Custom emoji icon" />
           <input id="c-name" placeholder="Plant name (e.g., Jade Plant)" style="flex:2" />
@@ -326,19 +340,18 @@
           <button class="btn-primary" id="c-add-btn" onclick="addCareItem()">Add Plant</button>
         </div>
       </div>
-
-      <input type="file" id="update-care-photo-input" accept="image/*" onchange="handleExistingCarePhoto(event)" class="hidden" />
-      <input type="date" id="quick-past-date-input" onchange="applyQuickPastDate(event)" class="hidden" />
-      <div id="care-container"></div>
     </section>
 
     <!-- 3. HABITS TAB -->
     <section id="view-habits" class="hidden">
-      <!-- Collapsible Add Habit Form -->
+      <div id="habits-container"></div>
+
+      <!-- Bottom Add Habit Form -->
       <div id="habits-add-card" class="card compose-card form-grid hidden">
+        <div class="item-title" style="font-size:0.9rem;">New Habit</div>
         <div class="form-row">
           <input id="h-icon" value="💪" style="width:52px; text-align:center; flex-shrink:0;" title="Emoji icon" />
-          <input id="h-name" placeholder="New habit..." style="flex:1;" onkeydown="if(event.key==='Enter')addHabit()" />
+          <input id="h-name" placeholder="Habit name..." style="flex:1;" onkeydown="if(event.key==='Enter')addHabit()" />
           <input id="h-target" type="number" min="1" max="7" placeholder="Days/wk" style="width:78px; flex-shrink:0;" />
         </div>
         <div class="form-row" style="justify-content:flex-end;">
@@ -346,18 +359,17 @@
           <button class="btn-primary" onclick="addHabit()">Add Habit</button>
         </div>
       </div>
-
-      <div class="section-label" style="margin-top:2px;">
-        <span>Habits (22 Weeks)</span>
-        <span>Tap square to backfill • ⋯ to edit</span>
-      </div>
-      <div id="habits-container"></div>
     </section>
 
     <!-- 4. NOTES & CHECKLISTS TAB -->
     <section id="view-notes" class="hidden">
-      <!-- Collapsible Add Note Form -->
+      <input id="n-search" placeholder="🔍 Search notes & lists..." oninput="render()" style="margin-bottom:8px; background:var(--surface);" />
+      <div class="filter-bar" id="note-filters"></div>
+      <div id="notes-container"></div>
+
+      <!-- Bottom Add Note Form -->
       <div id="notes-add-card" class="card compose-card form-grid hidden">
+        <div class="item-title" style="font-size:0.9rem;">New Note</div>
         <textarea id="n-text" rows="3" placeholder="Write a note (or one item per line for a checklist)..."></textarea>
         <div class="form-row">
           <select id="n-tag" style="flex:1"></select>
@@ -366,10 +378,6 @@
           <button class="btn-primary" onclick="addNote()">Save</button>
         </div>
       </div>
-
-      <input id="n-search" placeholder="🔍 Search notes & lists..." oninput="render()" style="margin-bottom:8px; background:var(--surface);" />
-      <div class="filter-bar" id="note-filters"></div>
-      <div id="notes-container"></div>
     </section>
 
     <!-- 5. PROFILE & BACKUP TAB -->
@@ -499,8 +507,8 @@
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem('minimalHub_clean_v4'))
-      || JSON.parse(localStorage.getItem('minimalHub_clean_v3'))
+    let state = JSON.parse(localStorage.getItem('minimalHub_clean_v5'))
+      || JSON.parse(localStorage.getItem('minimalHub_clean_v4'))
       || defaultData;
     if (!state.top3 || state.top3.date !== getToday()) state.top3 = { date: getToday(), items: [] };
     if (!Array.isArray(state.careItems)) state.careItems = defaultData.careItems;
@@ -533,7 +541,7 @@
 
     function save() {
       try {
-        localStorage.setItem('minimalHub_clean_v4', JSON.stringify(state));
+        localStorage.setItem('minimalHub_clean_v5', JSON.stringify(state));
       } catch (e) {
         alert('Storage almost full! Save a backup and remove large plant photos.');
       }
@@ -559,6 +567,14 @@
       haptic();
       addFormOpen[activeMainTab] = !addFormOpen[activeMainTab];
       render();
+      if (addFormOpen[activeMainTab]) {
+        const card = document.getElementById(`${activeMainTab}-add-card`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          const firstInput = card.querySelector('input:not([type="file"]), textarea');
+          if (firstInput) setTimeout(() => firstInput.focus(), 180);
+        }
+      }
     }
 
     function switchTab(tab) {
@@ -678,7 +694,6 @@
       if (!item || !dateStr) return;
       haptic();
       if (!Array.isArray(item.history)) item.history = [];
-      // Deduplicate & sort descending so latest date is always index 0
       const updated = Array.from(new Set([dateStr, ...item.history])).sort((a, b) => b.localeCompare(a));
       item.history = updated;
       item.last = updated[0];
@@ -1068,7 +1083,7 @@
         addBtn.classList.add('hidden');
       }
 
-      // Toggle Collapsible Add Forms
+      // Toggle Bottom Add Forms
       document.getElementById('care-add-card').classList.toggle('hidden', !addFormOpen.care);
       document.getElementById('habits-add-card').classList.toggle('hidden', !addFormOpen.habits);
       document.getElementById('notes-add-card').classList.toggle('hidden', !addFormOpen.notes);
@@ -1122,6 +1137,7 @@
         ? state.habits.map(h => {
             const doneToday = h.doneDates.includes(todayStr);
             const weekCount = weekDates.filter(d => h.doneDates.includes(d)).length;
+            const goalHit = weekCount >= h.target;
             return `
               <div class="check-row">
                 <div class="check-label" onclick="toggleHabitDate(${h.id}, '${todayStr}')">
@@ -1129,7 +1145,7 @@
                   <span style="font-size:1.05rem;">${h.icon || '✨'}</span>
                   <span class="${doneToday ? 'strike' : ''}" style="font-weight:500;">${h.name}</span>
                 </div>
-                <span class="meta">${weekCount}/${h.target} wk</span>
+                <span class="${goalHit ? 'goal-pill' : 'meta'}">${weekCount}/${h.target} wk ${goalHit ? '🎉' : ''}</span>
               </div>`;
           }).join('')
         : '<div class="meta">No habits added yet.</div>';
@@ -1142,8 +1158,7 @@
               ${renderNoteBody(n)}
             </div>`).join('')
         : '<div class="card meta">Pin important notes or lists to see them here.</div>';
-
-      // 2. CARE VIEW (SORTED BY URGENCY + QUICK PAST-DATE PICKER)
+      // 2. CARE VIEW
       document.getElementById('seg-plant').classList.toggle('active', careMode === 'plant');
       document.getElementById('seg-chore').classList.toggle('active', careMode === 'chore');
       document.getElementById('c-name').placeholder = careMode === 'plant' ? 'Plant name (e.g., Jade Plant)' : 'Chore name (e.g., Clean Water Filter)';
@@ -1219,11 +1234,12 @@
           </div>`;
       }).join('') || `<p class="meta" style="text-align:center;">No ${careMode === 'plant' ? 'plants' : 'chores'} yet. Tap <strong>+ New</strong> above to add one.</p>`;
 
-      // 3. HABITS VIEW
+      // 3. HABITS VIEW (GREEN WEEKLY GOAL PILL + CLEAN HEADER)
       document.getElementById('habits-container').innerHTML = state.habits.length
         ? state.habits.map(h => {
             const doneToday = h.doneDates.includes(todayStr);
             const weekCount = weekDates.filter(d => h.doneDates.includes(d)).length;
+            const goalHit = weekCount >= h.target;
             const isEditing = editingHabitId === h.id;
             return `
               <div class="card">
@@ -1232,7 +1248,10 @@
                     <div class="habit-badge-icon">${h.icon || '✨'}</div>
                     <div style="min-width:0;">
                       <div class="item-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${h.name}</div>
-                      <div class="meta">${weekCount}/${h.target} wk ${weekCount >= h.target ? '🎉' : ''} • ${h.doneDates.length}d total</div>
+                      <div style="display:flex; align-items:center; gap:6px; margin-top:2px;">
+                        <span class="${goalHit ? 'goal-pill' : 'meta'}">${weekCount}/${h.target} wk ${goalHit ? '🎉' : ''}</span>
+                        <span class="meta">• ${h.doneDates.length}d total</span>
+                      </div>
                     </div>
                   </div>
                   <div class="habit-actions">
@@ -1260,7 +1279,7 @@
           }).join('')
         : '<p class="meta" style="text-align:center;">No habits yet. Tap <strong>+ New</strong> above to add one.</p>';
 
-      // 4. NOTES VIEW (WITH TAP-TO-EDIT)
+      // 4. NOTES VIEW
       const currentSelected = document.getElementById('n-tag').value;
       document.getElementById('n-tag').innerHTML = state.customTags.map(t => `<option value="${t}">${t}</option>`).join('');
       if (state.customTags.includes(currentSelected)) document.getElementById('n-tag').value = currentSelected;
@@ -1284,7 +1303,7 @@
                 <button class="tag-pill" onclick="changeNoteTag(${n.id})" title="Tap to switch tag">${n.tag} ↻</button>
                 <span class="meta">${n.date}</span>
               </div>
-              <div>
+              <div style="display:flex; gap:2px; align-items:center;">
                 <button class="btn-ghost" onclick="toggleNoteEdit(${n.id})" title="Edit note">✎</button>
                 <button class="btn-ghost" onclick="togglePin(${n.id})" style="color:${n.pinned ? 'var(--accent)' : 'var(--muted)'}">📌</button>
                 <button class="btn-ghost" onclick="deleteNote(${n.id})">✕</button>
